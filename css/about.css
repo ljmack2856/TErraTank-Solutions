@@ -1,0 +1,124 @@
+/* =========================================================
+   About Page Styles
+   about.css — loaded in addition to styles.css
+   ========================================================= */
+
+/* ─── Page Header ───────────────────────────────────────── */
+
+.about-header {
+  background: var(--soil-900);
+  padding: 80px 0 64px;
+}
+
+.about-header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* Reuses the shared .section-eyebrow class (styles.css) —
+   override color for legibility on this dark background. */
+.about-header .section-eyebrow {
+  color: var(--soil-200);
+}
+
+.about-heading {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(48px, 7vw, 96px);
+  line-height: 1.0;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin: 16px 0 20px;
+}
+
+.about-subhead {
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--soil-200);
+  max-width: 560px;
+}
+
+/* ─── Stat Caption ──────────────────────────────────────── */
+/* Sits below the reused .credibility-band, disambiguating
+   the "9 years" figure as founder experience vs. company age. */
+
+.stat-caption {
+  max-width: 640px;
+  margin: 28px auto 0;
+  padding: 0 32px;
+  font-size: 13px;
+  line-height: 1.6;
+  font-style: italic;
+  color: var(--soil-500);
+  text-align: center;
+}
+
+/* ─── Founder Section ───────────────────────────────────── */
+
+.founder-section {
+  background: var(--bg);
+  padding: 80px 0;
+}
+
+.founder-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.founder-photo-img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 4px;
+  background-size: cover;
+  background-position: center;
+  background-color: var(--soil-700); /* fallback until a real photo is added */
+}
+
+.founder-bio p {
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--ink);
+  margin-bottom: 20px;
+}
+
+.founder-bio .service-link {
+  display: inline-block;
+  margin-top: 8px;
+}
+
+/* ─── Responsive ────────────────────────────────────────── */
+
+@media (max-width: 900px) {
+  .founder-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .founder-photo-img {
+    aspect-ratio: 16 / 10;
+    max-width: 420px;
+  }
+}
+
+@media (max-width: 600px) {
+  .about-header {
+    padding: 56px 0 48px;
+  }
+
+  .about-header-inner,
+  .founder-grid,
+  .stat-caption {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .founder-section {
+    padding: 56px 0;
+  }
+}

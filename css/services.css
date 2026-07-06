@@ -1,0 +1,873 @@
+/* =========================================================
+   Services Page Styles
+   services.css — loaded in addition to styles.css
+   Only services-page-specific rules live here.
+   ========================================================= */
+
+/* ─── Hero ─────────────────────────────────────────────── */
+
+.svc-hero {
+  position: relative;
+  min-height: 80vh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.svc-hero-image {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center 30%;
+  background-color: var(--soil-700);
+}
+
+.svc-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    rgba(20, 14, 10, 0.92) 0%,
+    rgba(20, 14, 10, 0.65) 45%,
+    rgba(20, 14, 10, 0.15) 80%
+  );
+}
+
+.svc-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 60px 32px;
+  width: 100%;
+}
+
+.svc-hero-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--water-500);
+  margin-bottom: 16px;
+}
+
+.svc-hero-heading {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(40px, 6vw, 80px);
+  line-height: 1.0;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin-bottom: 16px;
+}
+
+.svc-hero-heading span {
+  color: var(--water-500);
+}
+
+.svc-hero-sub {
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--soil-200);
+  max-width: 500px;
+  margin-bottom: 48px;
+}
+
+/* Credibility strip inside hero */
+
+.svc-credibility-strip {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  border-top: 1px solid rgba(255,255,255,0.12);
+  padding-top: 28px;
+  flex-wrap: wrap;
+  gap: 0;
+}
+
+.svc-cred-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-right: 32px;
+  margin-right: 32px;
+}
+
+.svc-cred-num {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(28px, 4vw, 44px);
+  color: #ffffff;
+  line-height: 1;
+}
+
+.svc-cred-num small {
+  font-size: 0.45em;
+  color: var(--water-500);
+  vertical-align: super;
+  margin-left: 2px;
+}
+
+.svc-cred-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--soil-200);
+  line-height: 1.5;
+  max-width: 80px;
+}
+
+.svc-cred-div {
+  width: 1px;
+  height: 36px;
+  background: rgba(255,255,255,0.15);
+  margin-right: 32px;
+  flex-shrink: 0;
+}
+
+/* ─── Sticky Tab Bar ────────────────────────────────────── */
+
+.svc-tab-bar {
+  position: sticky;
+  top: 84px; /* matches header height */
+  z-index: 90;
+  background: var(--soil-900);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  transform: translateY(-100%);
+  transition: transform 0.3s ease;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.svc-tab-bar.is-visible {
+  transform: translateY(0);
+  pointer-events: auto;
+  opacity: 1;
+}
+
+.svc-tab-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+}
+
+.svc-tab {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--soil-200);
+  padding: 16px 28px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+  white-space: nowrap;
+}
+
+.svc-tab:hover {
+  color: #ffffff;
+}
+
+.svc-tab.is-active {
+  color: var(--water-500);
+  border-bottom-color: var(--water-500);
+}
+
+/* ─── Section Base ──────────────────────────────────────── */
+
+.svc-section {
+  background: var(--bg);
+  padding: 100px 0;
+}
+
+.svc-section-dark {
+  background: var(--soil-900);
+}
+
+.svc-section-tinted {
+  background: #EEEBE8;
+}
+
+.svc-section-header {
+  max-width: 1200px;
+  margin: 0 auto 64px;
+  padding: 0 32px;
+}
+
+/* ─── Who It's For Row ──────────────────────────────────── */
+
+.svc-for-row {
+  max-width: 1200px;
+  margin: 0 auto 80px;
+  padding: 0 32px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+
+/* Tighten for-row cards so icons don't float in empty space */
+.svc-for-card {
+  background: var(--soil-900);
+  padding: 28px 28px 28px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.svc-for-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(27,107,147,0.15);
+  border-radius: 4px;
+  color: var(--water-500);
+}
+
+.svc-for-card h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 20px;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.svc-for-card p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--soil-200);
+}
+
+/* ─── 4-Stage Walkthrough ───────────────────────────────── */
+
+.svc-walkthrough {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.svc-walk-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--soil-500);
+  margin-bottom: 48px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.svc-walk-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--soil-200);
+}
+
+.svc-walk-stage {
+  position: relative;
+  margin-bottom: 96px;
+}
+
+.svc-walk-num {
+  position: absolute;
+  top: -56px;
+  left: -12px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(80px, 12vw, 160px);
+  line-height: 1;
+  color: var(--soil-200);
+  opacity: 0.5;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+.svc-walk-reverse .svc-walk-num {
+  left: auto;
+  right: -12px;
+}
+
+.svc-walk-content {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.svc-walk-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.svc-walk-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(22px, 2.5vw, 32px);
+  text-transform: uppercase;
+  color: var(--soil-900);
+  line-height: 1.1;
+  margin: 14px 0 16px;
+}
+
+.svc-walk-text p {
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--ink);
+  margin-bottom: 24px;
+}
+
+.svc-walk-specs {
+  list-style: none;
+  border-top: 1px solid var(--soil-200);
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.svc-walk-specs li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.svc-walk-image {
+  aspect-ratio: 4 / 3;
+  background-size: cover;
+  background-position: center;
+  background-color: var(--soil-200);
+  border-radius: 3px;
+  position: relative;
+  overflow: hidden;
+}
+
+.svc-walk-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--soil-700), var(--water-700));
+  mix-blend-mode: color;
+  opacity: 0.15;
+}
+
+/* ─── Roofing Options ───────────────────────────────────── */
+
+.svc-roofing {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 64px 32px 0;
+  border-top: 1px solid var(--soil-200);
+}
+
+.svc-roofing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  margin-top: 32px;
+}
+
+.svc-roof-card {
+  background: var(--bg);
+  border: 1px solid var(--soil-200);
+  padding: 32px 28px;
+  position: relative;
+}
+
+.svc-roof-recommended {
+  background: var(--soil-900);
+  border-color: var(--soil-900);
+}
+
+.svc-roof-badge {
+  position: absolute;
+  top: -1px;
+  left: 28px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  background: var(--water-500);
+  color: #ffffff;
+  padding: 3px 10px;
+}
+
+.svc-roof-card h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 20px;
+  text-transform: uppercase;
+  color: var(--soil-900);
+  margin-bottom: 16px;
+}
+
+.svc-roof-recommended h4 {
+  color: #ffffff;
+}
+
+.svc-roof-card ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.svc-roof-card li {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink);
+  padding-left: 16px;
+  position: relative;
+}
+
+.svc-roof-card li::before {
+  content: '·';
+  position: absolute;
+  left: 0;
+  color: var(--water-500);
+  font-weight: 700;
+}
+
+.svc-roof-recommended li {
+  color: var(--soil-200);
+}
+
+/* ─── Repair Diagram ────────────────────────────────────── */
+
+.repair-diagram {
+  max-width: 1000px;
+  margin: 0 auto 48px;
+  padding: 0 32px;
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+}
+
+.repair-state {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 36px 24px;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 4px;
+}
+
+.repair-problem {
+  background: rgba(255,255,255,0.04);
+  border-color: rgba(92,64,51,0.4);
+}
+
+.repair-assessment {
+  background: rgba(27,107,147,0.1);
+  border-color: rgba(27,107,147,0.3);
+}
+
+.repair-solution {
+  background: rgba(27,107,147,0.18);
+  border-color: var(--water-700);
+}
+
+.repair-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.repair-problem .repair-icon {
+  background: rgba(139,94,60,0.2);
+  color: var(--soil-500);
+}
+
+.repair-assessment .repair-icon {
+  background: rgba(27,107,147,0.2);
+  color: var(--water-500);
+}
+
+.repair-solution .repair-icon {
+  background: rgba(27,107,147,0.3);
+  color: var(--water-500);
+}
+
+.repair-state-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin-bottom: 16px;
+}
+
+.repair-state-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+}
+
+.repair-state-list li {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--soil-200);
+  padding-left: 14px;
+  position: relative;
+}
+
+.repair-state-list li::before {
+  content: '·';
+  position: absolute;
+  left: 0;
+  color: var(--water-500);
+  font-weight: 700;
+}
+
+.repair-arrow {
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  margin-top: 72px;
+  color: var(--soil-500);
+  flex-shrink: 0;
+}
+
+.repair-note {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 32px 32px 0;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.repair-note p {
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--soil-200);
+  max-width: 640px;
+}
+
+/* ─── Site Visit Section ────────────────────────────────── */
+
+.svc-visit-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.svc-visit-subhead {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 22px;
+  text-transform: uppercase;
+  color: var(--soil-900);
+  margin-bottom: 32px;
+}
+
+.svc-visit-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.svc-check-item {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.svc-check-icon {
+  width: 28px;
+  height: 28px;
+  background: var(--water-100);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--water-700);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.svc-check-item strong {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--soil-900);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.svc-check-item p {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--ink);
+  margin: 0;
+}
+
+.svc-visit-cta-inner {
+  background: var(--soil-900);
+  padding: 40px 36px;
+  border-radius: 4px;
+  position: sticky;
+  top: 140px;
+}
+
+.svc-visit-cta-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--water-500);
+  margin-bottom: 12px;
+}
+
+.svc-visit-cta-heading {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(20px, 2.5vw, 28px);
+  text-transform: uppercase;
+  color: #ffffff;
+  margin-bottom: 16px;
+  line-height: 1.1;
+}
+
+.svc-visit-cta-inner p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--soil-200);
+  margin-bottom: 12px;
+}
+
+.svc-visit-travel-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12px !important;
+  color: var(--soil-500) !important;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding-top: 12px;
+  margin-top: 4px;
+  margin-bottom: 24px !important;
+}
+
+.svc-visit-travel-note svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.svc-visit-btn {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.svc-visit-btn.btn-secondary {
+  background: transparent;
+  color: #ffffff;
+  border: 2px solid rgba(255,255,255,0.3);
+  padding: 14px 20px;
+  margin-bottom: 0;
+}
+
+.svc-visit-btn.btn-secondary:hover {
+  border-color: rgba(255,255,255,0.7);
+}
+
+/* ─── More Services Grid ────────────────────────────────── */
+
+.svc-more-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.svc-more-card {
+  background: #ffffff;
+  border: 1px solid var(--soil-200);
+  border-radius: 4px;
+  overflow: hidden;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.svc-more-card:hover {
+  box-shadow: 0 8px 32px rgba(62,44,34,0.12);
+  transform: translateY(-2px);
+}
+
+.svc-more-image {
+  height: 220px;
+  background-size: cover;
+  background-position: center;
+}
+
+.svc-more-content {
+  padding: 28px;
+}
+
+.svc-more-content h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 22px;
+  text-transform: uppercase;
+  color: var(--soil-900);
+  margin-bottom: 10px;
+}
+
+.svc-more-content p {
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--ink);
+  margin-bottom: 16px;
+}
+
+/* ─── Responsive ────────────────────────────────────────── */
+
+@media (max-width: 900px) {
+  .svc-for-row {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .svc-walk-content {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .svc-walk-reverse .svc-walk-image {
+    order: -1;
+  }
+
+  .svc-walk-num {
+    font-size: 80px;
+    top: -28px;
+    opacity: 0.35;
+  }
+
+  .svc-roofing-grid {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .repair-diagram {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .repair-arrow {
+    transform: rotate(90deg);
+    justify-content: center;
+    margin: 0;
+  }
+
+  .svc-visit-grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .svc-visit-cta-inner {
+    position: static;
+  }
+
+  .svc-more-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .svc-hero {
+    min-height: 90vh;
+    align-items: flex-end;
+  }
+
+  .svc-hero-content {
+    padding: 40px 20px;
+  }
+
+  .svc-credibility-strip {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding-top: 20px;
+  }
+
+  .svc-cred-div {
+    display: none;
+  }
+
+  .svc-cred-item {
+    padding: 0;
+    margin: 0;
+  }
+
+  .svc-tab-inner {
+    padding: 0 4px;
+    overflow-x: auto;
+  }
+
+  .svc-tab {
+    padding: 14px 16px;
+    font-size: 11px;
+  }
+
+  .svc-section {
+    padding: 64px 0;
+  }
+
+  .svc-section-header {
+    padding: 0 20px;
+    margin-bottom: 40px;
+  }
+
+  .svc-walkthrough,
+  .svc-roofing,
+  .svc-visit-grid,
+  .svc-more-grid,
+  .svc-for-row {
+    padding: 0 20px;
+  }
+
+  .repair-diagram,
+  .repair-note {
+    padding: 0 20px;
+  }
+}
+/* Fix Call Us button contrast in dark site-visit card */
+.svc-visit-cta-inner .btn-primary {
+  background: #ffffff;
+  color: var(--water-700);
+  border: none;
+  font-weight: 700;
+}
+
+.svc-visit-cta-inner .btn-primary:hover {
+  background: var(--water-100);
+  color: var(--water-700);
+}
+
+/* Prevent for-row cards from looking like empty image containers */
+.svc-for-row {
+  margin-bottom: 56px;
+}
