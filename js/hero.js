@@ -9,7 +9,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const headlineEl = document.getElementById("hero-headline");
   const subheadEl = document.getElementById("hero-subhead");
 
-  const intervalMs = 4000;
+  const intervalMs = 6000;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const slideContent = [

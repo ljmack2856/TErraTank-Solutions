@@ -1,0 +1,343 @@
+/* =========================================================
+   Projects Page Styles
+   projects.css — loaded in addition to styles.css
+   ========================================================= */
+
+/* ─── Page Header ───────────────────────────────────────── */
+
+.projects-page-header {
+  background: var(--soil-900);
+  padding: 80px 0 64px;
+}
+
+.projects-page-header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.projects-page-header .section-eyebrow {
+  color: var(--soil-200);
+}
+
+.projects-page-heading {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(48px, 7vw, 96px);
+  line-height: 1.0;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin: 16px 0 20px;
+}
+
+.projects-page-subhead {
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--soil-200);
+  max-width: 640px;
+}
+
+/* ─── Featured Projects ─────────────────────────────────── */
+
+.featured-projects {
+  background: var(--bg);
+  padding: 80px 0;
+}
+
+.featured-projects-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.featured-projects .section-heading {
+  margin-bottom: 48px;
+}
+
+.feature-list {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+.project-feature-card {
+  border-bottom: 1px solid var(--soil-200);
+  padding-bottom: 56px;
+}
+
+.project-feature-card:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.feature-photo-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.feature-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background-color: var(--soil-700); /* shows while loading / if image fails */
+  border-radius: 4px;
+}
+
+.feature-photo-caption {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--soil-500);
+  text-align: center;
+  margin-top: 6px;
+}
+
+.feature-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--soil-200);
+}
+
+.feature-capacity {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(32px, 4vw, 48px);
+  color: var(--soil-900);
+  line-height: 1;
+}
+
+.feature-capacity span {
+  font-size: 0.4em;
+  color: var(--soil-500);
+  letter-spacing: 1px;
+  margin-left: 2px;
+  vertical-align: super;
+}
+
+.feature-location-year {
+  text-align: right;
+}
+
+.feature-location {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--soil-500);
+  letter-spacing: 0.5px;
+}
+
+.feature-year {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--water-700);
+  margin-top: 2px;
+}
+
+.feature-note {
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--ink);
+  max-width: 720px;
+}
+
+/* ─── Completed Work Grid (secondary, single-shot) ──────── */
+
+.completed-work {
+  background: var(--soil-900);
+  padding: 80px 0;
+}
+
+.completed-work-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.completed-work .section-eyebrow {
+  color: var(--soil-200);
+}
+
+.completed-work .section-heading {
+  color: #ffffff;
+  margin-bottom: 40px;
+}
+
+.completed-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+}
+
+/* .project-card, .project-card-overlay, .project-card-content,
+   .project-type, .project-capacity, .project-meta,
+   .project-location, .project-year, .project-note
+   are reused from styles.css (Projects Strip component) —
+   no redefinition needed here.
+
+   Difference on this page: instead of an inline background-image
+   style (as used on index.html), cards here use a real <img> so
+   loading="lazy" actually works — background-image divs can't be
+   lazy-loaded natively. This is additive only; index.html's
+   existing background-image usage is untouched. */
+
+.completed-grid .project-card-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.completed-grid .project-card-overlay {
+  z-index: 1;
+}
+
+.completed-grid .project-card-content {
+  z-index: 2;
+}
+
+.completed-grid .project-card {
+  min-height: 300px;
+}
+
+/* ─── Secondary Services Strip (quiet, subordinate) ─────── */
+
+.also-built {
+  background: var(--bg);
+  padding: 64px 0 80px;
+}
+
+.also-built-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.also-built-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--soil-500);
+  margin-bottom: 8px;
+}
+
+.also-built-heading {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(20px, 2.5vw, 28px);
+  text-transform: uppercase;
+  color: var(--soil-900);
+  margin-bottom: 28px;
+}
+
+.also-built-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+}
+
+.also-built-card {
+  background: #ffffff;
+  border: 1px solid var(--soil-200);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.also-built-image {
+  display: block;
+  width: 100%;
+  height: 110px;
+  object-fit: cover;
+  background-color: var(--soil-500); /* shows while loading / if image fails */
+}
+
+.also-built-content {
+  padding: 12px;
+}
+
+.also-built-content h5 {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--soil-900);
+  margin: 0 0 2px;
+}
+
+.also-built-content span {
+  font-size: 11px;
+  color: var(--soil-500);
+}
+
+/* ─── Responsive ────────────────────────────────────────── */
+
+@media (max-width: 900px) {
+  .feature-photo-strip {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+
+  .feature-meta-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .feature-location-year {
+    text-align: left;
+  }
+
+  .completed-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .also-built-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .projects-page-header {
+    padding: 56px 0 48px;
+  }
+
+  .projects-page-header-inner,
+  .featured-projects-inner,
+  .completed-work-inner,
+  .also-built-inner {
+    padding: 0 20px;
+  }
+
+  .featured-projects,
+  .completed-work {
+    padding: 56px 0;
+  }
+
+  .also-built {
+    padding: 48px 0 56px;
+  }
+
+  .feature-photo-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .completed-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .also-built-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
