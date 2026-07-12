@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ljmack2856.github.io/TerraTank-Solutions/sitemap.xml
