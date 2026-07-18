@@ -15,7 +15,8 @@
   <meta name="description" content="TERRATTANK SOLUTIONS builds durable underground water storage tanks for homes, farms, and institutions across Kenya.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"></noscript>
 
   <link rel="stylesheet" href="css/styles.css">
 </head>
@@ -55,25 +56,25 @@
     <div class="hero-slider" id="hero-slider">
 
       <div class="hero-slide is-active" data-slide="0">
-        <div class="slide-image" style="background-image: url('images/excavated-hero.webp');"></div>
+        <img class="slide-image" src="images/excavated-hero.webp" alt="Underground water tank construction in Kenya" fetchpriority="high">
         <div class="slide-duotone"></div>
         <div class="slide-scrim"></div>
       </div>
 
       <div class="hero-slide" data-slide="1">
-        <div class="slide-image" style="background-image: url('images/covered-tank-hero.webp');"></div>
+        <div class="slide-image" data-bg="images/covered-tank-hero.webp"></div>
         <div class="slide-duotone"></div>
         <div class="slide-scrim"></div>
       </div>
 
       <div class="hero-slide" data-slide="2">
-        <div class="slide-image" style="background-image: url('images/underground-tank-interior.webp');"></div>
+        <div class="slide-image" data-bg="images/underground-tank-interior.webp"></div>
         <div class="slide-duotone"></div>
         <div class="slide-scrim"></div>
       </div>
 
       <div class="hero-slide" data-slide="3">
-        <div class="slide-image" style="background-image: url('images/underground-tank-completed.webp');"></div>
+        <div class="slide-image" data-bg="images/underground-tank-completed.webp"></div>
         <div class="slide-duotone"></div>
         <div class="slide-scrim"></div>
       </div>
@@ -144,7 +145,7 @@
 
     <div class="why-feature">
       <span class="why-tag">Core Differentiator</span>
-      <h3 class="why-feature-title">No Leaks.<br>No Contamination.<br>By Design.</h3>
+      <h2 class="why-feature-title">No Leaks.<br>No Contamination.<br>By Design.</h2>
       <p class="why-feature-desc">We line every tank with a heavy-duty industrial membrane — not painted waterproofing that cracks over time, but a physical barrier. Every inlet, outlet and pipe penetration is hot-welded directly into the membrane, creating a continuous, unbroken seal with zero weak points. This is why our tanks do not leak.</p>
       <ul class="membrane-specs">
         <li>
@@ -174,13 +175,13 @@
 
       <div class="why-card">
         <span class="why-card-num" aria-hidden="true">—</span>
-        <h4 class="why-card-title">Surface Stays Yours</h4>
+        <h3 class="why-card-title">Surface Stays Yours</h3>
         <p>Once the slab is sealed and backfilled, the space above the tank is fully usable — a driveway, a structure, a garden. Underground storage means zero footprint above ground. Only the manhole remains accessible.</p>
       </div>
 
       <div class="why-card">
         <span class="why-card-num" aria-hidden="true">—</span>
-        <h4 class="why-card-title">Sized to Your Demand</h4>
+        <h3 class="why-card-title">Sized to Your Demand</h3>
         <p>We have built residential tanks from 20,000L and farm irrigation reservoirs up to 500,000L. Capacity is calculated against your actual daily use — not a standard catalogue size fitted to your situation.</p>
         <div class="capacity-bar" aria-label="Capacity range 38,000L to 120,000L">
           <span class="cap-low">20,000L</span>
@@ -191,7 +192,7 @@
 
       <div class="why-card">
         <span class="why-card-num" aria-hidden="true">—</span>
-        <h4 class="why-card-title">Available Across Kenya</h4>
+        <h3 class="why-card-title">Available Across Kenya</h3>
         <p>We are based in Nakuru and have completed projects in 12 counties. We travel to your site; transport costs are quoted transparently per project — no surprises on the first call.</p>
         <p class="county-tags">Nakuru &middot; Kirinyaga &middot; Naivasha &middot; Kiambu &middot; Nyamira &middot; Homa Bay &middot; Laikipia &middot; Meru &middot; Murang'a &middot; Uasin Gishu &middot; Narok &middot;Kakamega</p>
       </div>
@@ -227,7 +228,8 @@
 
   <div class="projects-grid">
 
-    <article class="project-card" style="background-image: url('images/underground-farm-tank.webp');">
+    <article class="project-card">
+      <img class="project-card-bg" src="images/underground-farm-tank.webp" alt="Farm irrigation water tank, Naivasha" loading="lazy">
       <div class="project-card-overlay"></div>
       <div class="project-card-content">
         <span class="project-type">Farm Irrigation</span>
@@ -240,7 +242,8 @@
       </div>
     </article>
 
-    <article class="project-card" style="background-image: url('images/underground- residential-tank.webp');">
+    <article class="project-card">
+      <img class="project-card-bg" src="images/underground- residential-tank.webp" alt="Residential rainwater harvesting tank, Njoro" loading="lazy">
       <div class="project-card-overlay"></div>
       <div class="project-card-content">
         <span class="project-type">Residential Homestead</span>
@@ -253,7 +256,8 @@
       </div>
     </article>
 
-    <article class="project-card" style="background-image: url('images/underground-tank-completed1.jpeg');">
+    <article class="project-card">
+      <img class="project-card-bg" src="images/underground-tank-completed1.jpeg" alt="Private residence water tank" loading="lazy">
       <div class="project-card-overlay"></div>
       <div class="project-card-content">
         <span class="project-type">Private Residence</span>
@@ -294,7 +298,7 @@
 
   <!-- Tier 1: Core service — full width feature -->
   <div class="service-feature-wrap">
-    <div class="service-feature-image" style="background-image: url('images/underground-water-tank-constructed.webp');"></div>
+    <img class="service-feature-image" src="images/underground-water-tank-constructed.webp" alt="Underground water tank construction" loading="lazy">
     <div class="service-feature-overlay"></div>
     <div class="service-feature-content">
       <span class="service-tier-tag">Core Service</span>
@@ -344,7 +348,7 @@
 
       <div class="also-card">
         
-        <div class="also-image" style="background-image: url('images/fishpond-constructed.jpeg'); background-color: var(--water-700);"></div>
+        <img class="also-image" src="images/fishpond-constructed.jpeg" alt="Fish pond construction" loading="lazy" style="background-color: var(--water-700);">
         <div class="also-content">
           <h5>Fish Ponds</h5>
           <p>Membrane-lined ponds sized to your stocking density and species — leak-proof, durable, built for serious aquaculture.</p>
@@ -353,7 +357,7 @@
 
       <div class="also-card">
         
-        <div class="also-image" style="background-image: url('images/duckpool.webp'); background-color: var(--water-700);"></div>
+        <img class="also-image" src="images/duckpool.webp" alt="Duck pool construction" loading="lazy" style="background-color: var(--water-700);">
         <div class="also-content">
           <h5>Duck Pools</h5>
           <p>Safe, hygienic membrane-lined pools for duck farming operations — designed for easy water management and cleaning.</p>
@@ -362,7 +366,7 @@
 
       <div class="also-card">
         
-        <div class="also-image" style="background-image: url('images/azolla.webp'); background-color: var(--soil-700);"></div>
+        <img class="also-image" src="images/azolla.webp" alt="Azolla production system" loading="lazy" style="background-color: var(--soil-700);">
         <div class="also-content">
           <h5>Azolla Production Systems</h5>
           <p>Shallow membrane-lined growing ponds for azolla cultivation — a high-protein livestock and poultry feed supplement.</p>
@@ -371,7 +375,7 @@
 
       <div class="also-card">
         
-        <div class="also-image" style="background-image: url('images/biodigester-constructed.webp'); background-color: var(--soil-900);"></div>
+        <img class="also-image" src="images/biodigester-constructed.webp" alt="Biodigester construction" loading="lazy" style="background-color: var(--soil-900);">
         <div class="also-content">
           <h5>Biodigesters</h5>
           <p>Underground biodigester construction — organic waste in, biogas and effluent out. Same excavation and membrane expertise applied to waste management.</p>

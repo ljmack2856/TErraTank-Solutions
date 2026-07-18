@@ -34,13 +34,39 @@ document.addEventListener("DOMContentLoaded", function () {
   let current = 0;
   let timer = null;
 
+  // Slides 1-3 hold their images in data-bg rather than background-image
+  // so they don't compete on the network with the critical first-slide
+  // image, CSS, and fonts during initial load. Filled in once the page
+  // has finished loading, well before the 6s autoplay interval would
+  // reveal them.
+  function loadDeferredSlideImages() {
+    slides.forEach((slide) => {
+      const imgDiv = slide.querySelector('.slide-image[data-bg]');
+      if (imgDiv) {
+        imgDiv.style.backgroundImage = `url('${imgDiv.dataset.bg}')`;
+        imgDiv.removeAttribute('data-bg');
+      }
+    });
+  }
+  if (document.readyState === 'complete') {
+    loadDeferredSlideImages();
+  } else {
+    window.addEventListener('load', loadDeferredSlideImages, { once: true });
+  }
+
   function resetProgress() {
     if (!progressBar || reducedMotion) return;
     progressBar.style.transition = 'none';
     progressBar.style.width = '0%';
-    void progressBar.offsetWidth; // force reflow
-    progressBar.style.transition = `width ${intervalMs}ms linear`;
-    progressBar.style.width = '100%';
+    // Two rAFs (instead of reading offsetWidth) let the browser commit
+    // the '0%' style on its own paint schedule rather than forcing a
+    // synchronous layout recalculation right now.
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        progressBar.style.transition = `width ${intervalMs}ms linear`;
+        progressBar.style.width = '100%';
+      });
+    });
   }
 
   function goTo(index) {

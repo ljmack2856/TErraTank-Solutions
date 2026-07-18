@@ -252,9 +252,13 @@ a {
 .slide-image {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
   background-size: cover;
   background-position: center;
   background-color: var(--soil-700); /* fallback while real images load */
+  object-fit: cover;
+  object-position: center;
 }
 
 .slide-scrim {
@@ -561,7 +565,7 @@ a {
 
 .cred-unit {
   font-size: 0.45em;
-  color: var(--water-500);
+  color: var(--water-100);
   letter-spacing: 1px;
   vertical-align: super;
   margin-left: 2px;
@@ -657,7 +661,7 @@ a {
   font-size: 11px;
   letter-spacing: 2px;
   text-transform: uppercase;
-  color: var(--water-500);
+  color: var(--water-100);
   margin-bottom: 20px;
 }
 
@@ -1062,6 +1066,15 @@ a {
   z-index: 1;
 }
 
+.project-card-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
 .project-card-overlay {
   position: absolute;
   inset: 0;
@@ -1084,7 +1097,7 @@ a {
   font-size: 10px;
   letter-spacing: 2px;
   text-transform: uppercase;
-  color: var(--water-500);
+  color: var(--water-100);
   display: block;
   margin-bottom: 8px;
 }
@@ -1125,7 +1138,7 @@ a {
 .project-year {
   font-family: var(--font-mono);
   font-size: 11px;
-  color: var(--water-500);
+  color: var(--water-100);
 }
 
 .project-note {
@@ -1237,9 +1250,13 @@ a {
 .service-feature-image {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
   background-size: cover;
   background-position: center;
   background-color: var(--soil-700);
+  object-fit: cover;
+  object-position: center;
 }
 
 .service-feature-overlay {
@@ -1417,10 +1434,14 @@ a {
 }
 
 .also-image {
+  display: block;
+  width: 100%;
   height: 160px;
   background-size: cover;
   background-position: center;
   background-color: var(--soil-700);
+  object-fit: cover;
+  object-position: center;
 }
 
 .also-content {
@@ -1634,7 +1655,7 @@ a {
   font-family: var(--font-mono);
   font-size: 9px;
   letter-spacing: 2px;
-  color: var(--water-500);
+  color: var(--water-100);
   text-transform: uppercase;
   margin-top: 4px;
 }
@@ -1719,7 +1740,7 @@ a {
   font-size: 10px;
   letter-spacing: 1.5px;
   text-transform: uppercase;
-  color: var(--water-500);
+  color: var(--water-100);
 }
 
 .footer-contact a {
