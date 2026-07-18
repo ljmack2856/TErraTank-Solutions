@@ -75,6 +75,18 @@ a {
 
 .logo {
   display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-icon {
+  height: 52px;
+  width: 52px;
+  flex-shrink: 0;
+}
+
+.logo-text-group {
+  display: flex;
   flex-direction: column;
   line-height: 1;
 }
@@ -1021,7 +1033,7 @@ a {
 }
 
 .projects-header .section-heading span {
-  color: var(--water-500);
+  color: var(--water-100);
 }
 
 .projects-all-link {
@@ -1637,11 +1649,22 @@ a {
 
 .footer-logo {
   display: flex;
-  flex-direction: column;
-  line-height: 1;
+  align-items: center;
+  gap: 10px;
   margin-bottom: 16px;
 }
 
+.footer-logo-icon {
+  height: 40px;
+  width: 40px;
+  flex-shrink: 0;
+}
+
+.footer-logo-text-group {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
 .footer-logo-text {
   font-family: var(--font-display);
   font-weight: 700;
@@ -1766,13 +1789,13 @@ a {
 
 .footer-copy {
   font-size: 13px;
-  color: var(--soil-500);
+  color: var(--soil-200);
 }
 
 .footer-legal {
   font-family: var(--font-mono);
   font-size: 11px;
-  color: var(--soil-500);
+  color: var(--soil-200);
   max-width: 480px;
   text-align: right;
   line-height: 1.5;
